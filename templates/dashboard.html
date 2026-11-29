@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock title %}
+{% block content %}
+    <style>
+        .container { max-width: 800px; margin: auto; background: white; padding: 10px; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+        .url-link { color: #007bff; text-decoration: none; font-family: monospace; }
+        .url-link:hover { text-decoration: underline; }
+    </style>
+
+
+<div class="container">
+    <h2>Student Portfolio Gallery</h2>
+    <a href="{% url 'upload' %}">+ Upload New Site</a>
+    
+
+    <table>
+        <thead>
+            <tr>
+                <th>Portfolio Name</th>
+                <th>Upload Date & Time</th>
+                <th>Size</th>
+                <th>Live URL</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for site in websites %}
+            <tr>
+                <td><strong>{{ site.site_name }}</strong></td>
+                <td>
+                    {{ site.created_at|date:"M d, Y" }}<br>
+                    <small style="color: #666;">{{ site.created_at|time:"P" }}</small>
+                </td>
+                <td>
+                    <span style="color: {% if site.total_size_kb > 500 %}#d9534f{% else %}#5cb85c{% endif %};">
+                        {{ site.total_size_kb }} KB
+                    </span>
+                </td>
+                <td>
+                    <a href=" /media/user_sites/{{ site.unique_id }}/index.html " class="url-link" target="_blank">
+                        media/user_sites/{{ site.unique_id }}/index.html
+                    </a>
+                </td>
+                
+            <td>
+    <a href=" /media/user_sites/{{ site.unique_id }}/index.html " target="_blank">View</a> | 
+    <a href="" style="color: #28a745; text-decoration: none;">
+        📥 Download Zip
+    </a> |
+    <a href="" 
+       onclick="return confirm('Delete this portfolio?')" 
+       style="color: #cc0000; text-decoration: none;">Delete</a>
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px;">No portfolios found.</td>
+            </tr>
+            {% endfor %}
+            
+        </tbody>
+    </table>
+</div>
+{% endblock %}

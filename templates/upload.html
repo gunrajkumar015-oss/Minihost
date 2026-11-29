@@ -1,0 +1,39 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+    <h2 style="color: var(--primary); margin-bottom: 10px;">🚀 Deploy New Project</h2>
+    <p style="color: #666; margin-bottom: 25px;">Upload your website files. Your main file must be named <strong>index.html</strong>.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Project Name</label>
+            <input type="text" name="site_name" placeholder="e.g. My Portfolio" required 
+                   style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 20px; padding: 15px; border: 2px dashed #4361ee; border-radius: 8px; background: #f0f4ff;">
+            <label style="display: block; font-weight: 600; color: #4361ee;">Main HTML File (index.html)</label>
+            <input type="file" name="html_file" accept=".html" required style="margin-top: 10px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">CSS Stylesheet (Optional)</label>
+            <input type="file" name="css_file" accept=".css" style="width: 100%;">
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">JavaScript File (Optional)</label>
+            <input type="file" name="js_file" accept=".js" style="width: 100%;">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+            <i class="fas fa-cloud-upload-alt"></i> Upload and Go Live
+        </button>
+    </form>
+</div>
+{% endblock %}

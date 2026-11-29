@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %} contact {% endblock title %}
+{% block content %}
+
+<div class="container_contact">
+    
+    <div class="faq-section">
+        <h2 style="color: var(--primary); margin-bottom: 20px;">Common Issues</h2>
+        
+        <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--text);">1. Why is my CSS/JS not working?</h4>
+            <p style="font-size: 0.9rem; color: #555;">Ensure your links are <strong>relative</strong>. Use <code>href="style.css"</code> instead of <code>href="/style.css"</code>.</p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--text);">2. My image isn't showing up?</h4>
+            <p style="font-size: 0.9rem; color: #555;">Currently, Mini Host only supports HTML, CSS, and JS files. We recommend using external image links (like Imgur) for your photos.</p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--text);">3. How long does my site last?</h4>
+            <p style="font-size: 0.9rem; color: #555;">Guest sites last <strong>7 days</strong>. Logged-in students keep their sites forever.</p>
+        </div>
+    </div>
+
+    <div class="form-section" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <h3 style="margin-bottom: 15px;">Still need help?</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Your Email" required 
+                   style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            
+            <input type="text" name="subject" placeholder="Subject" required
+                   style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px;">
+            
+            <textarea name="message" placeholder="Describe your issue..." rows="5" required
+                      style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+            
+            <button type="submit" style="width: 100%; background: blue; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                Send Support Ticket
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock content %}

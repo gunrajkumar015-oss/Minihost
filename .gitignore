@@ -1,0 +1,17 @@
+
+
+
+
+
+media/
+static/
+
+__pycache__/
+*.__pycache__
+*.pyo
+*.pyd
+
+
+.env
+.DS_Store
+Thumbs.db

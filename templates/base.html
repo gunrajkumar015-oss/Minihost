@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Mini Host Browser | Student Portfolios{% endblock title %}</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="/static/css/bootstrap-theme.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/fontawesome/css/all.css">
+    
+</head>
+<body>
+    <nav id="navbar">
+            <a href="/" class="logo"><i class="fas fa-rocket"></i>MGR</a>
+            <ul id="nav-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'support' %}"><i class="fas fa-question-circle"></i> Help</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'profile' %}">My Account</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li> 
+                {% else %}
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}" style="color: var(--primary);">Sign Up</a></li>   
+                {% endif %}            
+            </ul>
+            <button id="menu-toggle" style="background-color: transparent; border: none;" >
+                <svg  aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path  d="M12 17a2 2 0 110 4 2 2 0 010-4zm7 0a2 2 0 110 4 2 2 0 010-4zM5 17a2 2 0 110 4 2 2 0 010-4zm7-7a2 2 0 110 4 2 2 0 010-4zm7 0a2 2 0 110 4 2 2 0 010-4zM5 10a2 2 0 110 4 2 2 0 010-4zm7-7a2 2 0 110 4 2 2 0 010-4zm7 0a2 2 0 110 4 2 2 0 010-4zM5 3a2 2 0 110 4 2 2 0 010-4z"></path>
+                </svg>
+            </button>
+    </nav>    
+{% block content %}
+{% endblock content %}    
+<footer style=" background-color: black; text-align: center; padding: 40px; color: #f6f4f4ff; font-size: 0.9rem;">
+        &copy; 2024 Mini Host Browser. Built for Students.
+    </footer>
+    <script src="static/js/jquery-3.7.1.min.js"></script>
+    <script src="static/js/bootstrap.min.js"></script>
+    <script src="static/js/bootstrap.js"></script>    
+    <script src="static/js/script.js"></script>
+</body>
+</html>

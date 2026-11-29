@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+    <header class="hero">
+        <h1>Deploy Your Portfolio in Seconds</h1>
+        <p>A lightweight web host for students to showcase HTML, CSS, and JS projects.</p>
+        <div class="cta-buttons">
+            <a href="{% url 'upload' %}" class="btn btn-primary">Start Hosting</a>
+            {% if not user.is_authenticated %}
+            <a href="{% url 'upload' %}" class="btn btn-outline">Enter as Guest</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="card">
+            <i class="fas fa-bolt"></i>
+            <h3>Instant Deploy</h3>
+            <p>Upload your files and get a random URL immediately. No configuration needed.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Student Focused</h3>
+            <p>Perfect for class assignments and personal resumes. Keeps your code clean and accessible.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-file-archive"></i>
+            <h3>Zip Backups</h3>
+            <p>Download your entire project as a ZIP file anytime. Your code, your control.</p>
+        </div>
+    </section>
+{% endblock content %}
+    

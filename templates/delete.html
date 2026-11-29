@@ -1,0 +1,19 @@
+<td>
+               <a href="{{ site.get_absolute_url }}" target="_blank">Open</a> | 
+                <a href="{% url 'delete_site' site.unique_id %}" style="color:red;">Delete</a>
+            </td>
+            <td>
+    <a href="{{ site.get_absolute_url }}" target="_blank">View</a> | 
+    <a href="{% url 'download_zip' site.unique_id %}" style="color: #28a745; text-decoration: none;">
+        📥 Download Zip
+    </a> |
+    <a href="{% url 'delete_site' site.unique_id %}" 
+       onclick="return confirm('Delete this portfolio?')" 
+       style="color: #cc0000; text-decoration: none;">Delete</a>
+</td>hi
+
+<td>
+                    <a href="{% url 'delete_site' site.unique_id %}" 
+                       onclick="return confirm('Delete this portfolio forever?')" 
+                       style="color: #cc0000; text-decoration: none; font-size: 0.9rem;">Delete</a>
+                </td>hiiiiii

@@ -1,0 +1,52 @@
+ 
+{% extends "base.html" %}
+{% block content %}
+    <div class="search-page-container" style="max-width: 900px; margin: 50px auto; padding: 0 20px;">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <div style="font-size: 90px; font-weight: bold; margin-bottom: 30px; letter-spacing: -10px;">
+            <span style="color: #f5150aff">C</span>
+            <span style="color: #f7695cff">r</span>
+            <span style="color: #d7d3c6ff">e</span>
+            <span style="color: #ddf8d8ff">a</span>
+            <span style="color: #a8edbaff">y</span>
+            <span style="color: #08e85eff">a</span>
+            </div>
+            <p style="color: #7c7f82ff; font-style: italic;">Search throughs thousands of students Portfolio.</p>
+            <form action="{% url 'browser' %}" method="get" style="margin-top: 30px; ">
+                <div style="display: flex; box-shadow: 0 10px 25px rgba(0,0,0, 0.1); border-radius: 50px; overflow: hidden; border: 1px solid #ddd;">
+                    <input type="text" name="search" value="{{ query|default:'' }}" placeholder="Enter you link..." style="flex: 1; padding: 20px 30px; border: none; outline: none; font-size: 1.6rem;">
+                    <button type="submit" style="background-color:white; padding: 0 40px; border-radius: 0; border: none;">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="result-section">
+            {% if query %}
+            <h3 style="margin-bottom: 30px; color: #495057;">Result for "{{ query }}" <small style="color: #adb5bd; font-weight: normal;">({{ recent_site|length }})</small></h3>
+            {% if recent_site %}
+            <div style="display: grid; grid-template-columns: 1fr; gap: 5px;">
+                {% for site in recent_site %}
+                <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; transition: 0.3s;" onmouseover="this.style.bordercolor='#eee'">
+                    <div>
+                        <h4 style="margin: 0; color: #2b2d42;">{{ site.site_name }}</h4>
+                        <p style="margin: 5px 0 0; font-size: 0.85rem; color: #8d99ae;">Deployed on {{ site.created_at|date:"M d, Y" }}</p>
+                    </div>
+                    <a href="/media/user_sites/{{ site.unique_id }}/index.html" target="_blank" class="btn btn-outline-primary" style="padding: 8px 20px;">View site.</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 60px 0;">
+                <i class="fas fa-search-minus" style="font-size: 4rem; color: #dee2e6; margin-bottom: 20px;"></i>
+                <p style="color: #6c757d; font-size: 1.1rem;">We could't find any project matching your search.</p>
+            </div>
+            {% endif %}
+            {% else %}
+            <div style="text-align: center; padding: 100px 0; background: #f8f9fa; border-radius: 20px;">
+                <p style="color: #adb5bd; ">Enter a project name above to start searching.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock content %}
